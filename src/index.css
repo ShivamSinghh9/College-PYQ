@@ -1,0 +1,382 @@
+@import "tailwindcss";
+@font-face {
+    font-family: myfont;
+    src: url(./assets/RCLSentino-Regular.otf);
+}
+@font-face {
+    font-family: university;
+    src: url(./assets/University.otf);
+}
+@property --rotate{
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html , body{
+    height: 100%;
+    width: 100%;
+}
+body{
+    height: 100vh;
+    width: 100%;
+    font-family: myfont;
+}
+.dashboard{
+    height: 100vh;
+    width: 100%;
+    padding-top: 70px; 
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.nav{
+    height: 50px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    padding: 10px 40px;
+    border: none;
+    background-color: rgba(58, 58, 58, 0.541);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+.nav .logo{
+    font-family: university;
+    font-size: larger;
+    letter-spacing: 0.1em;
+    color: #dcdcdc;
+    text-shadow: 0 0 10px white;
+}
+.nav .elements{
+    display: flex;
+    gap: 50px;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+}
+.elements a{
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgb(248, 26, 26);
+    background-color: rgb(255, 58, 58);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease-in-out 0.2s;
+}
+.elements a:hover{
+    background-color: red;
+    box-shadow: 0 0 30px red;
+}
+.dashimg{
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+}
+.dashimg img{
+    height: 100%;
+    width: 20%;
+    border-radius: 10px;
+    object-fit: cover;
+    transition: all 0.5s ease-in-out 0.2s;
+}
+.dashimg img:hover{
+    scale: 1.1;
+    box-shadow: 0 0 10px rgba(160, 160, 160, 0.434);
+}
+.infomain{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 30px;
+    margin-top: 100px;
+    background-color: #252628;
+    animation: maininfo 1s linear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+}
+@keyframes maininfo{
+    from{
+        opacity: 0;
+        transform: translateY(40px) scale(0.5);
+    } 
+    to{
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+.infoheading{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    font-family: university;
+    font-size: larger;
+    letter-spacing: 0.1em;
+    color: #d7d6d6;
+    text-shadow: 0 0 10px white;
+}
+.infoallsection{
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+.infofirstsection{
+    width: 50%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    letter-spacing: 0.1em;
+    border-radius: 10px;
+    background-color: #3b3f42;
+}
+.infosecondsection{
+    width: 50%;
+    padding: 20px;
+    letter-spacing: 0.1em;
+    border-radius: 10px;
+    background-color: #3b3f42;
+}
+.thirdsection{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+    border-radius: 10px;
+    background-color: #3b3f42;
+}
+.thirdsection p{
+    width: 80%;
+    letter-spacing: 0.1em;
+}
+.thirdsection .img {
+    position: relative;
+    border-radius: 10px;
+    box-shadow: 0 0 10px white;
+    background-color: rgba(0, 0, 0, 0.32);
+    height: 160px;
+    width: 120px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: large;
+    font-weight: 600;
+}
+.thirdsection .img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url(./assets/akufounder.jpg);
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    transition-delay: 0.5s; 
+}
+.thirdsection .img:hover::after {
+    opacity: 1;
+}
+.contactmain{
+    width: 100%;
+    height: 100%;
+    padding: 30px;
+    margin-top: 100px;
+    background-color: #252628;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: maincontact 1s linear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+}
+@keyframes maincontact{
+    from{
+        opacity: 0;
+        transform: translateY(40px) scale(0.5);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+.contactheading{
+    margin-top: 50px;
+    margin-bottom: 50px;
+    font-size: xx-large;
+    font-weight: 600;
+    text-decoration-line: underline;
+}
+.fullcontact{
+    width: 100%;
+    display: flex;
+    gap: 50px;
+    padding: 10px;
+    justify-content: space-evenly;
+}
+.contact{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    height: fit-content;
+    padding: 20px;
+    background-color: rgb(244, 49, 49);
+    border-radius: 10px;
+    transition: all 0.5s ease 0.3s;
+}
+.contact:hover{
+    background-color: rgb(245, 8, 8);
+    box-shadow: 0 0 40px red;
+}
+.address{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    height: fit-content;
+    padding: 20px;
+    background-color: rgb(244, 49, 49);
+    border-radius: 10px;
+    transition: all 0.5s ease 0.3s;
+}
+.address:hover{
+    background-color: rgb(245, 8, 8);
+    box-shadow: 0 0 40px red;
+}
+.image img{
+    width: 60%;
+    height: fit-content;
+    box-shadow: 0 0 20px whitesmoke;
+    border-radius: 10px;
+}
+.coursemain{
+    width: 100%;
+    padding: 30px;
+    margin-top: 100px;
+    background-color: #252628;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    align-items: center;
+    animation: maincourse 1s linear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 20%;
+}
+@keyframes maincourse{
+    from{
+        opacity: 0;
+        transform: translateY(40px) scale(0.5);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+.courseheading{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    letter-spacing: 0.1em;
+}
+.courseelements{
+    width: 50%;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    border-radius: 20px;
+    background: linear-gradient(rgb(0, 0, 0)) padding-box,
+        conic-gradient(from var(--rotate), black, rgb(140, 0, 255), black) border-box;
+    animation: rotateBorder 5s infinite;
+    animation-play-state: paused;
+    transition: all 0.5s linear;
+    box-shadow: 0 0 0px rgb(140, 0, 255);
+}
+.courseelements:hover{
+    animation-play-state: running;
+    border: 5px solid rgba(255, 255, 255, 0);
+    box-shadow: 0 0 60px rgb(140, 0, 255);
+}
+.courseelements h1{
+    font-size: x-large;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    margin-bottom: 40px;
+}
+.courseelements a {
+    display: inline-block;
+    width: 200px;
+    height: 40px;display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background-color: #ff3e3e;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease-in-out 0.2s;
+    letter-spacing: 0.1em;
+}
+.courseelements a:hover{
+    background-color: rgb(255, 0, 0);
+}
+.allcourses{
+    padding: 30px;
+    background-color: #252628;
+    display: flex;
+    flex-direction: column; 
+    gap: 40px;
+}
+.semesterlinks{
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    background-color: rgb(63, 62, 62);
+    border-radius: 20px;
+}
+@keyframes rotateBorder{
+    from{
+        --rotate: 0deg;
+    }
+    to{
+        --rotate: 360deg;
+    }
+}
+.semesterlinks a{
+    border-radius: 10px;
+    background: linear-gradient(#ff2828) padding-box,
+        conic-gradient(from var(--rotate), rgb(0, 0, 0), rgb(255, 0, 0), rgb(0, 0, 0)) border-box;
+        animation: rotateBorder 2s infinite;
+    animation-play-state: paused;
+    transition: all 0.5s linear;
+    box-shadow: 0 0 10px rgb(255, 0, 0);
+    display: inline-block;
+    height: 40px;
+    width: 200px;
+    font-size: large;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.semesterlinks a:hover{
+    animation-play-state: running;
+    border: 5px solid rgba(255, 255, 255, 0);
+    box-shadow: 0 0 60px rgb(255, 0, 0);
+}
